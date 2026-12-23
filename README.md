@@ -58,9 +58,19 @@ Every change inside the Contiki-NG sources is tagged with a `@rsi2023 change` co
 
 **Requirements:** a Contiki-NG v4.9 checkout and its toolchain. For hardware: CC1350 LaunchPads (one border router, the rest clients). For the simulation: Cooja (ships with Contiki-NG).
 
-1. **Clone this repository into the Contiki-NG tree.** The location matters: the patched sources include the shared header by that path, and the Makefiles expect Contiki-NG three levels up.
+1. **Clone this repository into the root of the Contiki-NG tree.** The location matters: the patched sources include the shared header by that path. The Makefiles default to a Contiki-NG tree three levels up, so point them at this one with `CONTIKI`:
+
+   ```bash
+   cd contiki-ng
+   git clone https://github.com/pedrooopp/rpl-led-visualization.git
+   export CONTIKI=../..   # relative to cliente/ and border-router/
+   ```
 
 2. **Apply the Contiki-NG patches** (RPL-Lite by default; pass `classic` for RPL-Classic). Originals are saved as `*.orig` next to each patched file.
+
+   ```bash
+   ./rpl-led-visualization/contiki-ng-patches/apply-patches.sh . lite
+   ```
 
 3. **Choose the RPL implementation** (optional). RPL-Lite is the default. For RPL-Classic, uncomment `MAKE_ROUTING = MAKE_ROUTING_RPL_CLASSIC` in both `cliente/Makefile` and `border-router/Makefile`, then run `make distclean` in each.
 
@@ -68,7 +78,7 @@ Every change inside the Contiki-NG sources is tagged with a `@rsi2023 change` co
 
 ```bash
 cd rpl-led-visualization/cliente        && make TARGET=cc26x0-cc13x0 BOARD=launchpad/cc1350 cliente.upload
-cd ../border-router                               && make TARGET=cc26x0-cc13x0 BOARD=launchpad/cc1350 border-router.upload
+cd ../border-router                     && make TARGET=cc26x0-cc13x0 BOARD=launchpad/cc1350 border-router.upload
 ```
 
 Then connect your computer to the border router (replace the port with yours):
